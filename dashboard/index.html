@@ -512,7 +512,12 @@ const bio = [
     massa_muscular_esqueletica_pct: 37.4, massa_muscular_esqueletica_kg: 34.7,
     massa_muscular_pct: 68.9, massa_muscular_kg: 63.9, agua_pct: 51.6, agua_kg: 47.8,
     gordura_visceral: 16.5, ossos_kg: 3.48, metabolismo_kcal: 1910, proteina_pct: 17.3,
-    obesidade_pct: 28.5, idade_metabolica: 47, lbm_kg: 67.39, idade_real: 37, altura_cm: 183 }
+    obesidade_pct: 28.5, idade_metabolica: 47, lbm_kg: 67.39, idade_real: 37, altura_cm: 183 },
+  { date: '2026-12-01', peso_kg: 89.15, imc: 26.6, gordura_pct: 25.9, peso_gordura_kg: 23.1,
+    massa_muscular_esqueletica_pct: 38.2, massa_muscular_esqueletica_kg: 34.1,
+    massa_muscular_pct: 70.1, massa_muscular_kg: 62.5, agua_pct: 52.2, agua_kg: 46.5,
+    gordura_visceral: 15.0, ossos_kg: 3.52, metabolismo_kcal: 1864, proteina_pct: 17.9,
+    obesidade_pct: 23.7, idade_metabolica: 45, lbm_kg: 66.07, idade_real: 37, altura_cm: 183 }
 ];
 
 const checkins = [
@@ -580,7 +585,10 @@ const checkins = [
     observacoes: 'Mudança de medicação: saiu o aripiprazol (identificado como fonte da inquietação/ansiedade relatada na véspera) e entrou a lamotrigina. Ansiedade financeira e profissional seguem presentes (aguardando resposta de agências sobre 2027), mas sendo administradas. Ansiedade de espera: mudança pra Itália já definida mas sem data, resultado da prova da esposa só em 23/12. Cabeça ainda muito ativa e criativa. Orgulhoso da constância no exercício físico mesmo bem abaixo do volume da temporada.' },
   { date: '2026-11-24', circunferencia_abdominal_cm: 98, horas_cardio: 3, horas_forca: 1,
     episodios_descontrole_alimentar: 2, humor: 1.5, alcool_doses_sociais: 7, alcool_doses_sozinho: 0, sono_qualidade: 5,
-    observacoes: '7 doses sociais em 4 ocasiões (uma com 3 doses só) — mais do que gostaria, só percebeu a soma ao contar agora; pretende diminuir essa semana. Lamotrigina sendo introduzida no ritmo aconselhado, sem reações negativas até agora. Sedentário por causa de trabalho intenso e sentado o dia todo; quer se dedicar mais aos esportes. Sono: vários episódios de acordar às 4h/5h e não voltar a dormir, mas acordou satisfeito nesses dias; em outras noites (comeu muito ou tarde demais) dormiu muito mal, com apneia aparentemente mais presente — padrão a observar.' }
+    observacoes: '7 doses sociais em 4 ocasiões (uma com 3 doses só) — mais do que gostaria, só percebeu a soma ao contar agora; pretende diminuir essa semana. Lamotrigina sendo introduzida no ritmo aconselhado, sem reações negativas até agora. Sedentário por causa de trabalho intenso e sentado o dia todo; quer se dedicar mais aos esportes. Sono: vários episódios de acordar às 4h/5h e não voltar a dormir, mas acordou satisfeito nesses dias; em outras noites (comeu muito ou tarde demais) dormiu muito mal, com apneia aparentemente mais presente — padrão a observar.' },
+  { date: '2026-12-01', circunferencia_abdominal_cm: 96.3, horas_cardio: 1.5, horas_forca: 0.5,
+    episodios_descontrole_alimentar: 2, humor: 1, alcool_doses_sociais: 0, alcool_doses_sozinho: 0, sono_qualidade: 8.5,
+    observacoes: 'Prioridades da semana passada: falhou em mais movimento no dia a dia (trabalho analítico, muito sentado — já tem um protocolo de se levantar de tempos em tempos, mas reconhece que é diferente de cardio/força); sucesso em reduzir álcool (zero doses); sucesso em evitar comida tarde, dormiu bem (nota 8,5) mesmo usando Donaren na maior parte dos dias. Intestino lento desde 25/11 (suspeita do Donaren), sem complicações, mantendo hidratação e fibra. Humor revisado pra 1: pensamentos acelerados, mas longe de depressão. Ansiedade por entrevista de emprego e pela mudança pra Itália se aproximando.' }
 ];
 
 // ---------- Helpers ----------
@@ -900,25 +908,23 @@ document.getElementById('chart-sub').textContent = `${bio.length} registro(s) de
 // ---------- Análise de padrões (texto, olhando todo o histórico) ----------
 const patternCard = document.getElementById('pattern-card');
 patternCard.innerHTML = `
-  <span class="card-label">Padrões no histórico completo (desde jun/2026) — check-in de 24/11</span>
-  <p><strong>Peso e sedentarismo andam juntos:</strong> nas semanas com mais cardio relatado (ex: as viagens de
-  trabalho com caminhada em set/out) o peso ficou estável ou caiu; nas duas últimas semanas, com trabalho sentado e
-  cardio baixo, o peso subiu 87,9kg → 89,8kg → 92,65kg — o maior salto do histórico (+4,75kg em 2 semanas). Força
-  ficou estável (~1h/semana o tempo todo), então o que mudou foi o resto do movimento do dia a dia, não o treino.</p>
-  <p><strong>Álcool parece acompanhar o mesmo movimento:</strong> a semana com mais doses sociais do histórico (7,
-  em 24/11) coincide com a maior alta de peso já registrada. Ainda é pouco ponto pra afirmar causalidade, mas as
-  duas últimas semanas foram na mesma direção.</p>
-  <p><strong>Humor baixo → mais descontroles → peso:</strong> nas semanas de humor mais negativo (set/out, -1 a -2)
-  os episódios de descontrole alimentar também foram os mais altos da série (até 7 em 14/10). Com humor positivo
-  nas últimas semanas (0 a +1,5), os descontroles caíram pra 1-3. É o padrão mais consistente da série até aqui.</p>
-  <p><strong>Sono, apneia e comer tarde:</strong> ele mesmo notou que noites com refeição tarde/pesada vieram com
-  apneia mais presente e sono pior — e a qualidade do sono caiu de 7 (17/11) pra 5 (24/11) na mesma semana em que o
-  peso subiu mais. Junto com a polissonografia (apneia leve, sono profundo quase ausente), isso sugere que o ganho
-  de peso recente pode estar realimentando o problema do sono, não só sendo consequência dele.</p>
-  <p style="color:var(--warning)"><strong>Sinal de alerta, sem necessidade de ação médica:</strong> duas semanas
-  seguidas de alta de peso (a maior do histórico), com sedentarismo, álcool acima da própria meta e sono em queda
-  no mesmo período, formam um padrão que vale observar de perto nas próximas 2-3 semanas pra confirmar se é
-  tendência ou pico isolado.</p>
+  <span class="card-label">Padrões no histórico completo (desde jun/2026) — check-in de 01/12</span>
+  <p><strong>A hipótese da semana passada (álcool → peso) se confirmou com força:</strong> zerar o álcool (7 → 0
+  doses) coincidiu com a maior queda de peso do histórico, -3,5kg numa semana (92,65kg → 89,15kg), revertendo quase
+  todo o salto das duas semanas anteriores. É o ponto mais forte da série pra essa relação até agora.</p>
+  <p><strong>Sono e comer tarde também bateram com a hipótese:</strong> evitando comida tarde/pesada, a qualidade do
+  sono subiu de 5 pra 8,5 — a maior nota já registrada — mesmo com constipação nova (efeito colateral provável do
+  Donaren) rodando em paralelo. Reforça a leitura da semana passada: peso/alimentação tarde pesam mais no sono do
+  que se imaginava.</p>
+  <p><strong>Mas o sedentarismo de base continua sem resolver:</strong> cardio+força somaram só 2h na semana (contra
+  as 4h da semana anterior), e a prioridade "mais movimento no dia a dia" falhou de novo — segunda semana seguida
+  com essa queixa, mesmo com o peso caindo por outro motivo (álcool). Trabalho analítico/sentado é a causa
+  apontada; o protocolo de se levantar periodicamente existe mas não substitui exercício estruturado.</p>
+  <p><strong>Humor segue positivo mas com um detalhe novo:</strong> revisado de 1,5 (24/11) pra 1, com pensamentos
+  acelerados relatados — mas longe de quadro depressivo. Soma-se ansiedade situacional (entrevista de emprego,
+  mudança pra Itália se aproximando). Não é padrão de alerta isolado, mas vale a leitura ao lado do histórico de
+  episódio hipomaníaco-like em 03/11 — nenhuma ação necessária agora, só observar se "acelerado" voltar a aparecer
+  nas próximas semanas.</p>
   <p style="font-size:12.5px;color:var(--ink-muted)">Referência de base (${b ? b.idade_real : '—'} anos, ${b ? b.altura_cm : '—'}cm):
   idade metabólica ${b ? b.idade_metabolica : '—'} vs. idade real — vale acompanhar se essa diferença fecha ao longo
   do tempo.</p>
@@ -927,19 +933,19 @@ patternCard.innerHTML = `
 // ---------- Prioridades da semana ----------
 const priorities = [
   {
-    title: 'Mais movimento no dia a dia, não só o treino',
-    desc: 'Força continua firme (5ª semana seguida), mas o sedentarismo do trabalho sentado parece ser o que está pesando na balança. Uma pausa pra caminhar durante o dia de trabalho pode valer mais que aumentar o treino.',
+    title: 'Movimento estruturado, não só o protocolo de se levantar',
+    desc: 'Segunda semana seguida falhando nisso — só 2h de cardio+força, abaixo da meta de 5-10h/semana. O protocolo de pausas no trabalho analítico ajuda a não ficar parado, mas não substitui treino. Tentar fixar um horário fixo de cardio/força na agenda, não deixar pra encaixar "se sobrar tempo".',
     tag: 'Pilar: exercício físico'
   },
   {
-    title: 'Reduzir o álcool essa semana, como você já decidiu',
-    desc: '7 doses sociais é mais do que você mesmo queria — e você já percebeu isso sozinho antes de eu comentar. Não precisa de mais nada da minha parte aqui, só registrar se a redução aconteceu.',
+    title: 'Manter o álcool em zero/baixo — está funcionando de verdade',
+    desc: 'Zerar o álcool bateu com a maior queda de peso do histórico (-3,5kg numa semana). Não precisa virar regra rígida, mas vale registrar se a próxima semana social volta a subir e o peso reage de novo.',
     tag: 'Pilar: evitar álcool'
   },
   {
-    title: 'Testar a relação comida tarde/pesada → sono pior',
-    desc: 'Você mesmo notou essa conexão, e ela bate com duas semanas seguidas de alta de peso — a maior do histórico. Vale prestar atenção de propósito: nas noites em que comer mais cedo/leve, o sono melhora de fato e o peso estabiliza?',
-    tag: 'Pilar: sono · alimentação'
+    title: 'De olho nos pensamentos acelerados, sem alarme',
+    desc: 'Humor revisado pra 1 com pensamentos acelerados — ainda longe de depressão, mas é o tipo de sinal que vale mencionar à psiquiatra se persistir ou crescer, principalmente com ansiedade de entrevista + mudança pra Itália se somando. Observação, não ação agora.',
+    tag: 'Observação de humor'
   }
 ];
 const priorityList = document.getElementById('priority-list');
